@@ -11,7 +11,7 @@ Use [the split and merge example](demography.md) with `examples/alleles.json` to
 | Optional allele field | Default | Meaning |
 | --- | --- | --- |
 | `copies` | 1 | Initial copies converted from wild type in the origin deme |
-| `selection` | 0 | Selection coefficient, greater than -1 |
+| `selection` | 0 | Selection coefficient, greater than −1 |
 | `from_wild` | 0 | Per-generation probability a wild copy mutates to this allele |
 | `to_wild` | 0 | Per-generation probability this allele mutates to wild type |
 
