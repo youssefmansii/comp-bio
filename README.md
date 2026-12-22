@@ -40,6 +40,16 @@ Run the examples from the root of the clone.
 
 - Both commands accept `--replicates` (default 1), `--seed` (any nonnegative integer), and `--out` (default `results`). Use separate output folders for runs you want to keep. With the same inputs, seed, and NumPy version, the sampled counts are reproducible.
 
+## Interactive results page
+
+Add `--html` to either command to also save `dashboard.html` in the output folder. The simulation, CSV and PNG stay the same.
+
+```sh
+evo-sim demes examples/split_and_merge.yaml --alleles examples/alleles.json --replicates 3 --seed 42 --out results/demes --html
+```
+
+Open the file in a browser. It works offline. Press Play or drag the slider to move through the generations, point at a chart to read values, and click an allele, outcome or replicate to hide or show its lines. The page shows a finished run, so run the command again to try other settings. With more than 50 replicates it shows the first 50, while the CSV files keep all of them.
+
 ## Equations and generation order
 
 The simulator samples allele copies. A deme of size $N$ has $2N$ copies. It tracks no diploid genotypes or dominance.
@@ -54,4 +64,4 @@ Run from the project root after installation:
 python -m unittest discover -s tests -v
 ```
 
-The tests cover fixed and lost alleles, reproducible runs, size changes and unit conversion, splits and merges, continuous migration and pulses, introductions, selection and mutation, and the command-line output files.
+The tests cover fixed and lost alleles, reproducible runs, size changes and unit conversion, splits and merges, continuous migration and pulses, introductions, selection and mutation, the command-line output files, and the interactive page.

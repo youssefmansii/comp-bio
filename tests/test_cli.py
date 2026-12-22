@@ -35,6 +35,18 @@ class CliTests(unittest.TestCase):
             self.assertEqual(result.exception.code, 2)
             self.assertFalse(output.exists())
 
+    def test_html_option_adds_a_page_without_changing_the_csv(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            plain, page = Path(temporary) / "plain", Path(temporary) / "page"
+            for output, extra in ((plain, []), (page, ["--html"])):
+                main([
+                    "demes", str(EXAMPLES / "split_and_merge.yaml"), "--alleles", str(EXAMPLES / "alleles.json"),
+                    "--seed", "13", "--out", str(output), *extra,
+                ])
+            self.assertFalse((plain / "dashboard.html").exists())
+            self.assertTrue((page / "dashboard.html").exists())
+            self.assertEqual((plain / "frequencies.csv").read_bytes(), (page / "frequencies.csv").read_bytes())
+
     def test_demes_outputs(self):
         with tempfile.TemporaryDirectory() as temporary:
             output = Path(temporary)
