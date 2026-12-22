@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "evolutionary-simulator"
+version = "0.1.0"
+description = "A Wright-Fisher allele frequency simulator"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "numpy>=1.24,<3",
+    "matplotlib>=3.8,<4",
+    "demes>=0.2.3,<0.3",
+    "ruamel.yaml",
+]
+
+[project.scripts]
+evo-sim = "evo_sim.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
