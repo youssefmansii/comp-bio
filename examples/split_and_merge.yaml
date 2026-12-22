@@ -1,0 +1,38 @@
+description: One ancestral population splits into East and West, then merges again.
+time_units: generations
+
+demes:
+  - name: Ancestral
+    epochs:
+      - start_size: 60
+        end_time: 60
+  - name: East
+    ancestors: [Ancestral]
+    epochs:
+      - start_size: 60
+        end_size: 120
+        end_time: 15
+  - name: West
+    ancestors: [Ancestral]
+    epochs:
+      - start_size: 60
+        end_time: 15
+  # Parents at boundary 15 produce the first Present offspring at census 14.
+  - name: Present
+    start_time: 15
+    ancestors: [East, West]
+    proportions: [0.65, 0.35]
+    epochs:
+      - start_size: 100
+
+migrations:
+  - demes: [East, West]
+    rate: 0.02
+    start_time: 50
+    end_time: 20
+
+pulses:
+  - sources: [East]
+    dest: West
+    proportions: [0.25]
+    time: 25

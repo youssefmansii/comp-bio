@@ -1,0 +1,13 @@
+description: An old population shrinks, then grows back exponentially.
+time_units: years
+generation_time: 25
+
+demes:
+  - name: Mainland
+    epochs:
+      - start_size: 300
+        end_time: 1000
+      - start_size: 30
+        end_time: 500
+      - start_size: 30
+        end_size: 300
