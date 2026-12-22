@@ -1,0 +1,28 @@
+{
+  "alleles": [
+    {
+      "name": "A",
+      "deme": "East",
+      "time": 58,
+      "copies": 10,
+      "selection": 0.02,
+      "from_wild": 0.0005,
+      "to_wild": 0.001
+    },
+    {
+      "name": "B",
+      "deme": "West",
+      "time": 55,
+      "copies": 10,
+      "selection": -0.005,
+      "from_wild": 0.0005,
+      "to_wild": 0.001
+    },
+    {
+      "name": "C",
+      "deme": "Present",
+      "time": 8,
+      "copies": 10
+    }
+  ]
+}
