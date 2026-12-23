@@ -35,6 +35,7 @@ Run the examples from the root of the clone.
 1. [Genetic drift and output files](docs/drift.md) compares two fixed population sizes and explains fixation, loss and sampling.
 2. [Demography and migration](docs/demography.md) covers both YAML examples, population sizes, ancestry, migration and pulses.
 3. [Alleles, mutation and selection](docs/alleles.md) explains the allele file, selection coefficients, references and equations.
+4. [Hardware-optimised drift](docs/performance.md) explains the optional AVX2 engine and its benchmark.
 
 ## Common options
 
@@ -54,4 +55,4 @@ Run from the project root after installation:
 python -m unittest discover -s tests -v
 ```
 
-The tests cover fixed and lost alleles, reproducible runs, size changes and unit conversion, splits and merges, continuous migration and pulses, introductions, selection and mutation, and the command-line output files.
+The tests cover fixed and lost alleles, reproducible runs, size changes and unit conversion, splits and merges, continuous migration and pulses, introductions, selection and mutation, the command-line output files, and the matching optimised and plain drift engines.

@@ -9,6 +9,7 @@ from ruamel.yaml import YAMLError
 from .alleles import load_alleles
 from .demography import Demography
 from .drift import simulate_drift
+from .fast_drift import simulate_drift_fast
 from .report import write_demes, write_drift
 from .simulator import simulate_demes
 
@@ -21,6 +22,10 @@ def main(argv=None):
     drift.add_argument("--size", type=int, required=True, help="Number of diploid individuals.")
     drift.add_argument("--frequency", type=float, required=True, help="Initial focal allele frequency.")
     drift.add_argument("--generations", type=int, required=True, help="Number of generations to simulate.")
+    drift.add_argument(
+        "--engine", choices=["numpy", "fast", "plain"], default="numpy",
+        help="numpy: binomial draws. fast: per-copy draws with AVX2 when available. plain: fast without AVX2.",
+    )
 
     demography = commands.add_parser("demes", help="A Demes YAML model with optional allele settings.")
     demography.add_argument("model", type=Path, help="Path to a Demes YAML file.")
@@ -36,7 +41,11 @@ def main(argv=None):
     try:
         rng = np.random.default_rng(args.seed)
         if args.command == "drift":
-            counts = simulate_drift(args.size, args.frequency, args.generations, args.replicates, rng)
+            settings = (args.size, args.frequency, args.generations, args.replicates, rng)
+            if args.engine == "numpy":
+                counts = simulate_drift(*settings)
+            else:
+                counts = simulate_drift_fast(*settings, backend="python" if args.engine == "plain" else None)
             args.out.mkdir(parents=True, exist_ok=True)
             statuses = Counter(row[1] for row in write_drift(args.out, counts, args.size))
             print(f"Fixed: {statuses['fixed']} | Lost: {statuses['lost']} | Segregating: {statuses['segregating']}")
